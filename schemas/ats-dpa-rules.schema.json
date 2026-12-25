@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ATS Processor DPA Rules",
+  "type": "object",
+  "required": ["vendorName", "dpaSigned", "securitySafeguards", "breachNotificationSlaHours", "erasureCapability", "evidenceRef"],
+  "properties": {
+    "vendorName": { "type": "string" },
+    "role": { "type": "string", "enum": ["data_processor", "data_fiduciary", "unknown"] },
+    "dpaSigned": { "type": "boolean" },
+    "dpaDate": { "type": "string", "format": "date" },
+    "independentUseProhibited": { "type": "boolean" },
+    "securitySafeguards": {
+      "type": "object",
+      "required": ["encryptionInTransit", "encryptionAtRest", "rbac", "mfa", "logging", "backup"],
+      "properties": {
+        "encryptionInTransit": { "type": "boolean" },
+        "encryptionAtRest": { "type": "boolean" },
+        "rbac": { "type": "boolean" },
+        "mfa": { "type": "boolean" },
+        "logging": { "type": "boolean" },
+        "backup": { "type": "boolean" }
+      }
+    },
+    "breachNotificationSlaHours": { "type": "integer", "minimum": 1, "maximum": 72 },
+    "erasureCapability": {
+      "type": "object",
+      "required": ["activeSystems", "backups", "signedCertificate"],
+      "properties": {
+        "activeSystems": { "type": "boolean" },
+        "backups": { "type": "boolean" },
+        "signedCertificate": { "type": "boolean" }
+      }
+    },
+    "noTrainingOnFiduciaryData": { "type": "boolean" },
+    "humanOversightForAutomatedDecisions": { "type": "boolean" },
+    "evidenceRef": { "type": "string" }
+  }
+}
