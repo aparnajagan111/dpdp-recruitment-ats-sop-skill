@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DPDP Candidate Data Map",
+  "type": "object",
+  "required": ["organisation", "processingActivity", "dataCategories", "legalGround", "evidenceRef"],
+  "properties": {
+    "organisation": { "type": "string" },
+    "processingActivity": { "type": "string" },
+    "candidateCategory": {
+      "type": "string",
+      "enum": ["active_applicant", "unsuccessful", "successful", "withdrawn", "talent_pool"]
+    },
+    "dataCategories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "purpose", "collectionPoint", "systemOfRecord"],
+        "properties": {
+          "category": { "type": "string" },
+          "purpose": { "type": "string" },
+          "collectionPoint": { "type": "string" },
+          "systemOfRecord": { "type": "string" },
+          "necessary": { "type": "boolean" },
+          "aiProcessed": { "type": "boolean" }
+        }
+      }
+    },
+    "legalGround": {
+      "type": "object",
+      "required": ["basis", "evidenceRef"],
+      "properties": {
+        "basis": { "type": "string", "enum": ["consent_sec6", "legitimate_use_sec7b", "other_sec7", "not_assessed"] },
+        "consentRecordRef": { "type": "string" },
+        "evidenceRef": { "type": "string" }
+      }
+    },
+    "aiOverlay": {
+      "type": "object",
+      "properties": {
+        "toolName": { "type": "string" },
+        "decisionImpact": { "type": "boolean" },
+        "humanReviewRequired": { "type": "boolean" },
+        "biasTestEvidenceRef": { "type": "string" },
+        "vendorTrainingOnData": { "type": "boolean" }
+      }
+    },
+    "evidenceRef": { "type": "string" }
+  }
+}
